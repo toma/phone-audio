@@ -2,7 +2,7 @@
 import { pipeline } from "node:stream/promises";
 import { PhoneEncoder } from "../dist/index.js";
 
-const usage = "Usage: phone-audio < mono-16k-s16le.pcm > telephone-8k.ulaw";
+const usage = "Usage: audio-kit < mono-16k-s16le.pcm > telephone-8k.ulaw";
 const args = process.argv.slice(2);
 if (args.length) {
   (args.length === 1 && ["--help", "-h"].includes(args[0])

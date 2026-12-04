@@ -1,19 +1,19 @@
-# phone-audio
+# audio-kit
 
 Turn a stream of 16 kHz speech into the 8 kHz μ-law bytes a telephone connection expects. Chunk boundaries are not audio boundaries: an input chunk can end halfway through a 16-bit sample without losing that sample or resetting the filter. TypeScript, ESM, no runtime dependencies, native extensions, models or network calls.
 
 ## Install
 
 ```sh
-npm install github:toma/phone-audio
+npm install github:toma/audio-kit
 ```
 
-The package imports as `@toma.com/phone-audio`. The Git tree includes JavaScript and declarations, so consumers do not need TypeScript. Development and examples use Node 22+.
+The package imports as `@toma.com/audio-kit`. The Git tree includes JavaScript and declarations, so consumers do not need TypeScript. Development and examples use Node 22+.
 
 ## First frame
 
 ```js
-import { PhoneEncoder } from "@toma.com/phone-audio";
+import { PhoneEncoder } from "@toma.com/audio-kit";
 
 const encoder = new PhoneEncoder(); // one instance per independent stream
 const silence = new Uint8Array(640); // 20 ms of mono PCM16LE at 16 kHz
@@ -25,10 +25,10 @@ console.log(a.length + b.length); // 160 raw G.711 μ-law bytes
 
 Send each returned chunk in order. Wrap it in your provider's transport envelope **after** encoding. These are raw samples, not WAV, MP3, a base64 string or a fixed packet size. A very small input may produce no bytes. `finish()` validates that the last sample is complete; it does not pad the filter tail with synthetic audio. Don't reuse an encoder after finishing.
 
-For files or pipes, the package also installs a `phone-audio` command:
+For files or pipes, the package also installs an `audio-kit` command:
 
 ```sh
-npx --no-install phone-audio < speech-16k-mono-s16le.pcm > speech-8k.ulaw
+npx --no-install audio-kit < speech-16k-mono-s16le.pcm > speech-8k.ulaw
 ```
 
 Input and output are raw, with no WAV headers. An incomplete final sample gives a nonzero exit status; earlier output may already have been written.
@@ -58,6 +58,10 @@ npm run demo -- ./audio-demo
 ```
 
 Open `audio-demo/input.wav`, then `audio-demo/telephone.wav`. Both are one second of generated tones; no recording is downloaded. The low tone survives, while the 6 kHz component is filtered out before decimation instead of folding back into the voice band. `npm run demo` without a directory prints sample counts and writes no files. Tests cover single-byte chunks, all 256 μ-law codes, clipping, filter reset, high-frequency rejection and deterministic noise.
+
+## Migrating from `phone-audio`
+
+Install from the new GitHub URL above, change imports from `@toma.com/phone-audio` to `@toma.com/audio-kit`, and replace the `phone-audio` command in shell pipelines with `audio-kit`. The DSP exports (including `PhoneEncoder`) and the raw wire format are unchanged.
 
 ## Provenance and license
 

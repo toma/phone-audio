@@ -5,7 +5,7 @@ import {
   PhoneEncoder,
   pcmToWav,
   writePcm16le,
-} from "@toma.com/phone-audio";
+} from "@toma.com/audio-kit";
 
 // 440 Hz is audible through a telephone; 6 kHz should disappear, not alias to 2 kHz.
 const pcm = Int16Array.from({ length: 16000 }, (_, i) =>

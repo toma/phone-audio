@@ -10,7 +10,7 @@ import {
   pcmToWav,
   readPcm16le,
   writePcm16le,
-} from "@toma.com/phone-audio";
+} from "@toma.com/audio-kit";
 const tone = (hz, n, rate = 16000) =>
   Int16Array.from({ length: n }, (_, i) =>
     Math.round(16000 * Math.sin((i * 2 * Math.PI * hz) / rate)),

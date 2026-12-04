@@ -1,12 +1,12 @@
 {
-  "name": "@toma.com/phone-audio",
+  "name": "@toma.com/audio-kit",
   "version": "0.1.0",
   "description": "Stateful 16 kHz PCM to telephone audio, with G.711 μ-law and speech filters.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/toma/phone-audio.git"
+    "url": "git+https://github.com/toma/audio-kit.git"
   },
   "exports": {
     ".": {
@@ -17,7 +17,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "phone-audio": "./bin/phone-audio.mjs"
+    "audio-kit": "./bin/audio-kit.mjs"
   },
   "files": [
     "bin",
